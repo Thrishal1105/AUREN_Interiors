@@ -1,7 +1,8 @@
+import {asset} from './detail'
 import * as T from 'three'
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js'
 export async function light(scene,renderer){
- const sky=await new HDRLoader().loadAsync('./garden.hdr')
+ const sky=await new HDRLoader().loadAsync(asset('garden.hdr'))
  sky.mapping=T.EquirectangularReflectionMapping
  scene.background=scene.environment=sky
  scene.backgroundIntensity=1.35;scene.backgroundBlurriness=.028

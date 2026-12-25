@@ -1,7 +1,9 @@
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {asset} from './detail'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-export async function furnish(scene,m){
- const loader=new GLTFLoader()
+export async function furnish(scene,detail){
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
  const assets={
   'modern_ceiling_lamp_01.glb':[[0,2.56,-7.15,0,1.64]],
   'modern_wooden_cabinet.glb':[[-3.3,0,-9.53,0,.68],[3.3,0,-9.53,0,.68]],
@@ -64,12 +66,19 @@ export async function furnish(scene,m){
   const a=i*Math.PI/3
   dining.push([2.3+1.48*Math.sin(a),0,-21.9+1.48*Math.cos(a),a+Math.PI,1.01])
  }
- await Promise.all(Object.entries(assets).map(async ([file,places])=>{
-  const {scene:model}=await loader.loadAsync('./'+file)
+ // Send front-of-house geometry first, or the linked destination on deep links.
+ const target=document.getElementById(location.hash.slice(1))
+ const depth=target ? 9-53*[...document.querySelectorAll('section')].indexOf(target)/13 : 0
+ const distance=([_,places])=>Math.min(...places.map(p=>Math.abs(p[2]-depth)))
+ await Promise.all(Object.entries(assets).sort((a,b)=>distance(a)-distance(b)).map(async ([file,places])=>{
+  const {scene:model}=await loader.loadAsync(asset(file.split(/[./]/)[0]+'-lite.glb'))
   const bounds=new T.Box3().setFromObject(model),center=bounds.getCenter(new T.Vector3())
   model.traverse(o=>{
    if(!o.isMesh)return
    o.castShadow=o.receiveShadow=true
+   for(const map of Object.values(o.material)){
+    if(map?.isTexture && map.name)detail.add(map,map.name,places.map(p=>p[2]))
+   }
    if(file.startsWith('sofa')||o.material.name.includes('pillow')){
     // Keep the model's leather normal and grain, refinish in warm parchment.
     const mat=o.material

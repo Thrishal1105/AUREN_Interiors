@@ -43,3 +43,8 @@ header{padding:8px 14px;top:12px}
 }
 @media(max-width:760px){article{background:linear-gradient(115deg,#161411be,#17151287)}#consultation article{padding:16px;max-height:calc(100svh - 96px)}h1,h2{margin:0 0 8px}section{padding-top:84px}}
 @media(prefers-reduced-motion:reduce){section+section,#foyer{margin-top:0}}
+
+#opening img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+body:not([data-mode=webgl]) canvas{visibility:hidden}
+body[data-mode=webgl] #opening{display:none}
+.flat #opening{opacity:.62}

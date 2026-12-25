@@ -1,3 +1,4 @@
+import {detailQueue} from './detail'
 import {visibility} from "./visibility"
 import {gallery} from "./gallery"
 import {measure,progress} from "./interface"
@@ -28,11 +29,12 @@ async function start(){
  const policy=matchMedia('(prefers-reduced-motion: reduce)')
  let done=false,dirty=true
  const invalidate=()=>{dirty=true}
- const m=materials(invalidate)
+ const detail=detailQueue()
+ const m=materials(invalidate,detail)
  const doors=build(scene,m)
  gallery(scene,m)
  measure()
- await Promise.all([light(scene,renderer),furnish(scene,m)])
+ await Promise.all([light(scene,renderer),furnish(scene,detail)])
  const cull=visibility(scene)
  gsap.registerPlugin(ScrollTrigger)
  let lenis
@@ -57,14 +59,24 @@ async function start(){
   if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))renderer.setSize(w*ratio,h*ratio,false)
   const t=progress(window.scrollY,policy.matches)
   frame(camera,doors,t,w,h)
-  if(done)cull(camera.position)
+  if(renderer.shadowMap.needsUpdate){
+   // Include every caster in the cached map even when a wall hides the object.
+   for(const o of scene.children)if(o.userData.display)o.visible=true
+  }else cull(camera.position)
   renderer.render(scene,camera)
   document.body.style.setProperty('--p',t)
   canvas.dataset.progress=t
   canvas.dataset.triangles=renderer.info.render.triangles
   if(!done){
    done=true;status.hidden=true;document.body.dataset.mode='webgl'
+   requestAnimationFrame(()=>requestAnimationFrame(()=>detail.start(camera,complete=>{
+    if(complete){
+     renderer.shadowMap.needsUpdate=true
+     document.body.dataset.detail='ready'
+    }
+    invalidate()
+   })))
   }
  })
 }
-start().catch(fallback)
+requestAnimationFrame(()=>requestAnimationFrame(()=>start().catch(fallback)))

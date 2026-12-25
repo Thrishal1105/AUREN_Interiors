@@ -1,9 +1,11 @@
 import * as T from "three";
-export function materials(draw) {
+import {asset} from './detail'
+export function materials(draw,detail) {
   const standard = (color, options) =>
     new T.MeshStandardMaterial({ color, ...options });
   function texture(name, n) {
-    const t = new T.TextureLoader().load("./" + name + ".jpg", draw);
+    const t = new T.TextureLoader().load(asset(name+'.webp'), draw);
+    detail.add(t,name+'.jpg');
     t.wrapS = t.wrapT = T.RepeatWrapping;
     t.repeat.set(n, n);
     t.colorSpace = T.SRGBColorSpace;

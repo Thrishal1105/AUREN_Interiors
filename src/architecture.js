@@ -1,3 +1,4 @@
+import {asset} from './detail'
 import * as T from 'three'
 import {workshop} from './furniture'
 import {signage} from './sign'
@@ -90,7 +91,7 @@ export function build(s,m){
  contact.rotation.x=-Math.PI/2;contact.position.set(-.22,.777,-7.2);s.add(contact)
  finish(s)
  // Offline contact field also grounds furnishings on top of the rug.
- const shade=new T.Mesh(new T.PlaneGeometry(14,23),new T.MeshBasicMaterial({transparent:true,color:0x1a0d05,alphaMap:new T.TextureLoader().load('./contact.png'),depthWrite:false,opacity:.96}))
+ const shade=new T.Mesh(new T.PlaneGeometry(14,23),new T.MeshBasicMaterial({transparent:true,color:0x1a0d05,alphaMap:new T.TextureLoader().load(asset('contact.png')),depthWrite:false,opacity:.96}))
  shade.rotation.x=-Math.PI/2;shade.position.set(0,.032,-1.5);s.add(shade)
  return doors
 }

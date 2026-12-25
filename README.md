@@ -55,7 +55,7 @@ The deploy command uses `cf deploy --prebuilt`. Repeat the build and check after
 
 ## Project files
 
-Keep the filenames and case under public/ unchanged. The models, materials, HDR lighting and credit files are served directly. See [asset credits](public/CREDITS.txt), [third-party notices](public/LICENSES.txt) and [lettering notices](public/Liberation.txt). Camera and scene modules live in src/. The npm private flag prevents accidental publication to the npm registry.
+Keep filenames and case under src/stream and public/ unchanged. Vite fingerprints the showroom assets. Only hashed files under assets/ receive immutable caching. Small textures embedded in Meshopt models keep every destination furnished while full-resolution maps stream by camera proximity. See [asset credits](public/CREDITS.txt), [third-party notices](public/LICENSES.txt) and [lettering notices](public/Liberation.txt). Camera and scene modules live in src/. The npm private flag prevents accidental publication to the npm registry.
 
 ## References
 

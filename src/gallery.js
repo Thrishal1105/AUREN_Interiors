@@ -1,3 +1,4 @@
+import {asset} from './detail'
 import * as T from 'three'
 import {workshop} from './furniture'
 import {finish} from './batch'
@@ -57,7 +58,7 @@ export function gallery(scene,m){
  finish(s)
  s.position.z=-13
  scene.add(s)
- const field=new T.Mesh(new T.PlaneGeometry(18,36),new T.MeshBasicMaterial({transparent:true,color:0x1a120d,alphaMap:new T.TextureLoader().load("./field.png"),depthWrite:false,opacity:.93}))
+ const field=new T.Mesh(new T.PlaneGeometry(18,36),new T.MeshBasicMaterial({transparent:true,color:0x1a120d,alphaMap:new T.TextureLoader().load(asset('field.png')),depthWrite:false,opacity:.93}))
  field.rotation.x=-Math.PI/2;field.position.set(-1,.038,-31);scene.add(field)
  for(const [x,z] of [[-2.65,-16.74],[2.3,-21.9],[-1,-24.38]]){
   const lamp=new T.PointLight(0xfff0d9,6,5)
